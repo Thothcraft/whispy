@@ -10,7 +10,7 @@ identity and remote reach.
 
 | Repo | Scope | Docs |
 |---|---|---|
-| [thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) (private) | All clients: Android/iOS (Flutter), Windows/Linux (Electron), macOS (Swift), web hub (Next.js) | [requirements](repos/apps/requirements.md) · [design](repos/apps/design.md) |
+| [thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | All clients: Android/iOS (Flutter), Windows/Linux (Electron), macOS (Swift), web hub (Next.js) | [requirements](repos/apps/requirements.md) · [design](repos/apps/design.md) |
 | [thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot) | Room sense nodes (RPi), ESP32 CSI, watch, earbuds, necklace firmware, golden RPi image | [requirements](repos/iot/requirements.md) · [design](repos/iot/design.md) |
 | [thothcraft-brain](https://github.com/Thothcraft/thothcraft-brain) | Cloud brain (auth, accounts, relay) + edge brain (data, AI, files, automations) | [requirements](repos/brain/requirements.md) · [design](repos/brain/design.md) |
 | [whispy](https://github.com/Thothcraft/whispy) | Sensing SDK: contracts, drivers, processors, actuators; hosts these docs | [requirements](repos/whispy/requirements.md) · [design](repos/whispy/design.md) |

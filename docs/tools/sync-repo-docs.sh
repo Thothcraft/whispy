@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Copy each repo's docs/requirements.md + docs/design.md into docs/repos/<name>/.
 # Run from the whispy repo with sibling checkouts of the other repos
-# (thothcraft-apps is private, so the docs site vendors copies).
+# (copies keep the docs site self-contained and versioned with it).
 #   WORKSPACE=/path/to/parent bash docs/tools/sync-repo-docs.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
