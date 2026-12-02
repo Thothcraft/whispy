@@ -4,7 +4,7 @@
 end to end, **exactly how the prompt is assembled and how the model's
 output is turned into the API response** — every bound, cap, filter and
 fallback is implemented in
-[`server/v1/chat.py`](https://github.com/Thothcraft/Brain/blob/main/server/v1/chat.py).
+[`server/v1/chat.py`](https://github.com/Thothcraft/thothcraft-brain/blob/main/server/v1/chat.py).
 
 The other two LLM call sites (map builder, context infer) are documented on
 [LLM prompts & responses](brain/llm-prompts.md).

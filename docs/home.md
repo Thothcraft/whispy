@@ -1,6 +1,8 @@
 # Thothcraft Docs
 
-**Programmable sensing** — Whispy SDK · Thoth edge nodes · Brain cloud · thothHUB.
+**Local-first ambient computing** — sense nodes & wearables · a private edge brain · a thin cloud · apps on every platform.
+
+> New architecture (Dec 2026): see the [project overview](project/README.md), [system requirements](project/requirements.md) and [system design](project/design.md).
 
 Thothcraft turns any machine into a local-first sensor that can see, reason,
 and act on its environment.
@@ -15,8 +17,8 @@ and act on its environment.
 | Piece | What it is |
 |---|---|
 | **[Whispy](whispy/README.md)** | The standalone sensing SDK — sensors, streams, synchronization, windows, processors, datasets, actuators. |
-| **[Thoth](thoth/README.md)** | The edge node — a CLI + daemon running the sense → predict → act loop. |
-| **[Brain](brain/README.md)** | The cloud control + data plane — a versioned `/v1` API. |
+| **[Thoth](thoth/README.md)** | The room sense node — daemon + drivers on Raspberry Pi ([thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot)). |
+| **[Brain](brain/README.md)** | Edge brain (private data + AI, mini PC) and cloud brain (auth, relay) — [thothcraft-brain](https://github.com/Thothcraft/thothcraft-brain). |
 | **[thothHUB](hub.md)** | The web portal for devices, models, captures, and fleet. |
 
 ## Start here

@@ -1,3 +1,16 @@
+- **Project**
+  - [Overview & repositories](project/README.md)
+  - [System requirements](project/requirements.md)
+  - [System design](project/design.md)
+- **Repositories**
+  - [Apps — requirements](repos/apps/requirements.md)
+  - [Apps — design](repos/apps/design.md)
+  - [IoT — requirements](repos/iot/requirements.md)
+  - [IoT — design](repos/iot/design.md)
+  - [Brain — requirements](repos/brain/requirements.md)
+  - [Brain — design](repos/brain/design.md)
+  - [whispy SDK — requirements](repos/whispy/requirements.md)
+  - [whispy SDK — design](repos/whispy/design.md)
 - **Guide**
   - [Introduction](guide/README.md)
   - [Architecture](guide/architecture.md)

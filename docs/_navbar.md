@@ -1,3 +1,4 @@
+- [Project](project/README.md)
 - [Guide](guide/README.md)
 - [Whispy SDK](whispy/README.md)
 - [Thoth](thoth/README.md)

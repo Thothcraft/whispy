@@ -13,9 +13,9 @@ captured against the live fleet on 2026-10-08 (`gpt-4o-mini`).
 
 Source:
 
-- [`server/v1/context_builder.py`](https://github.com/Thothcraft/Brain/blob/main/server/v1/context_builder.py) — `_SYSTEM_PROMPT`, `build_bundle()`, `_map_tool_schema()`, `_llm_update()`
-- [`server/v1/context_infer.py`](https://github.com/Thothcraft/Brain/blob/main/server/v1/context_infer.py) — `InferRequest`, `_SYSTEM_PROMPT`, `_ctx_tool_schema()`, `_openai_form()`
-- [`aiagent/handler/query.py`](https://github.com/Thothcraft/Brain/blob/main/aiagent/handler/query.py) — `query_openai()`
+- [`server/v1/context_builder.py`](https://github.com/Thothcraft/thothcraft-brain/blob/main/server/v1/context_builder.py) — `_SYSTEM_PROMPT`, `build_bundle()`, `_map_tool_schema()`, `_llm_update()`
+- [`server/v1/context_infer.py`](https://github.com/Thothcraft/thothcraft-brain/blob/main/server/v1/context_infer.py) — `InferRequest`, `_SYSTEM_PROMPT`, `_ctx_tool_schema()`, `_openai_form()`
+- [`aiagent/handler/query.py`](https://github.com/Thothcraft/thothcraft-brain/blob/main/aiagent/handler/query.py) — `query_openai()`
 - Capture script: `acceptance/_llm_prompt_capture.py` in the thothcraft workspace (writes `llm_prompt_samples.json`)
 
 ---

@@ -1,5 +1,11 @@
 # Architecture
 
+> **Architecture update.** Compute moved from the cloud to a private **edge brain**
+> (mini PC, 30+ GB RAM) next to the room nodes; the cloud brain now handles only
+> identity, billing, registry and off-LAN relay. Authoritative description:
+> [System design](project/design.md). The layer model below still describes the
+> SDK → node relationship.
+
 Thothcraft separates the **sensing runtime** (Whispy), the **edge node**
 (Thoth), and the **cloud plane** (Brain + thothHUB). Each layer is usable on
 its own.

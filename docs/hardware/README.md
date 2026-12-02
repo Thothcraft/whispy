@@ -6,9 +6,9 @@ are tested on every release.
 
 | Device | Role in the fleet | Firmware | Local access |
 | --- | --- | --- | --- |
-| [Thoth One](hardware/thoth-one.md) | Room node — 60 GHz radar, models, automations | `thothNode` (Python daemon) | `http://thoth-<name>.local:5000` |
-| [ESP32-C6 CSI board](hardware/esp32.md) | Wi-Fi CSI + radio scanning, one image for all roles | `thothESP` (`thoth_csi`) | `http://thoth-<name>.local:5000` (when joined to Wi-Fi) |
-| [PineTime watch](hardware/pinetime.md) | Wrist IMU, heart rate, steps, BLE neighbour scan | `thothWatch` (InfiniTime fork) | via the phone app (BLE) |
+| [Thoth One](hardware/thoth-one.md) | Room node — 60 GHz radar, models, automations | `thothcraft-iot/firmware/room-node` (Python daemon) | `http://thoth-<name>.local:5000` |
+| [ESP32-C6 CSI board](hardware/esp32.md) | Wi-Fi CSI + radio scanning, one image for all roles | `thothcraft-iot/firmware/esp32` (`thoth_csi`) | `http://thoth-<name>.local:5000` (when joined to Wi-Fi) |
+| [PineTime watch](hardware/pinetime.md) | Wrist IMU, heart rate, steps, BLE neighbour scan | `thothcraft-iot/firmware/watch` (InfiniTime fork) | via the phone app (BLE) |
 
 <iframe class="hw-embed" src="https://thothcraft.com/hardware?embed=1" title="Thoth hardware 3D"></iframe>
 

@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+# Copy each repo's docs/requirements.md + docs/design.md into docs/repos/<name>/.
+# Run from the whispy repo with sibling checkouts of the other repos
+# (thothcraft-apps is private, so the docs site vendors copies).
+#   WORKSPACE=/path/to/parent bash docs/tools/sync-repo-docs.sh
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
+WS="${WORKSPACE:-$(dirname "$ROOT")}"
+for pair in apps:thothcraft-apps iot:thothcraft-iot brain:thothcraft-brain whispy:whispy; do
+  key="${pair%%:*}"; repo="${pair#*:}"
+  dir="$WS/$repo"; [ "$key" = whispy ] && dir="$ROOT"
+  mkdir -p "$ROOT/docs/repos/$key"
+  for f in requirements design; do
+    src="$dir/docs/$f.md"
+    if [ ! -f "$src" ]; then echo "missing $src" >&2; continue; fi
+    {
+      printf '> Source: `%s/docs/%s.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.\n\n' "$repo" "$f"
+      cat "$src"
+    } > "$ROOT/docs/repos/$key/$f.md"
+  done
+done
+echo synced
