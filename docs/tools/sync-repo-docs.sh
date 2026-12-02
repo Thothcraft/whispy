@@ -9,12 +9,13 @@ WS="${WORKSPACE:-$(dirname "$ROOT")}"
 for pair in apps:thothcraft-apps iot:thothcraft-iot brain:thothcraft-brain whispy:whispy; do
   key="${pair%%:*}"; repo="${pair#*:}"
   dir="$WS/$repo"; [ "$key" = whispy ] && dir="$ROOT"
+  sub=docs; pre=""; [ "$key" = apps ] && { sub=design; pre=apps-; }
   mkdir -p "$ROOT/docs/repos/$key"
   for f in requirements design; do
-    src="$dir/docs/$f.md"
+    src="$dir/$sub/$pre$f.md"
     if [ ! -f "$src" ]; then echo "missing $src" >&2; continue; fi
     {
-      printf '> Source: `%s/docs/%s.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.\n\n' "$repo" "$f"
+      printf '> Source: `%s/'"$sub/$pre"'%s.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.\n\n' "$repo" "$f"
       cat "$src"
     } > "$ROOT/docs/repos/$key/$f.md"
   done
