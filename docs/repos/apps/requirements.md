@@ -1,4 +1,4 @@
-> Source: `thothcraft-apps/design/apps-requirements.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.
+> Source: `thothcraft-omi/design/apps-requirements.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.
 
 # thothcraft-apps — requirements
 

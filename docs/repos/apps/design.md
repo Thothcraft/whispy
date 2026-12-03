@@ -1,4 +1,4 @@
-> Source: `thothcraft-apps/design/apps-design.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.
+> Source: `thothcraft-omi/design/apps-design.md` — edit there, then run `docs/tools/sync-repo-docs.sh`.
 
 # thothcraft-apps — design
 
