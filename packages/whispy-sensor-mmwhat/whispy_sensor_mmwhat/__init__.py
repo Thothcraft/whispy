@@ -226,9 +226,24 @@ def _decode_frame(raw: bytes, cfg: Dict[str, Any]) -> Optional[Any]:
     return np.transpose(frames[0], (2, 0, 1))
 
 
-def _frame_payload(arr: Any) -> Dict[str, Any]:
+def _frame_payload(arr: Any, sigproc: Any = None) -> Dict[str, Any]:
     """One frame → normalized payload (same keys as the dreamhat adapter)."""
     import numpy as np
+    if sigproc is not None:
+        try:
+            # Official MMW-HAT Example 2 pipeline — real beamformed
+            # range×azimuth map + tracked x/y localisation, not bin reshapes.
+            from whispy.sensors.radar import example2
+            payload = example2.frame_payload(arr, sigproc)
+        except Exception:
+            payload = None
+        if payload is not None:
+            try:
+                from . import dsp
+                payload.update(dsp.payload_views(arr))
+            except Exception:
+                pass
+            return payload
     magnitude = np.abs(arr.astype(np.complex128)
                      if np.iscomplexobj(arr) else arr.astype(float))
     signal = float(magnitude.max()) if magnitude.size else 0.0
@@ -287,6 +302,7 @@ class _MmwhatHandle(SensorHandle):
         self._seq = itertools.count()
         self._dev = None
         self._cfg: Optional[Dict[str, Any]] = None
+        self._sigproc: Any = None
 
     @property
     def info(self):
@@ -331,6 +347,17 @@ class _MmwhatHandle(SensorHandle):
             dev.close()
             raise
         self._dev = dev
+        # Official DreamHAT Example 2 tracker — stateful (MTI history +
+        # persistence buffers), so one instance per open handle.
+        self._sigproc = None
+        try:
+            from whispy.sensors.radar import example2
+            self._sigproc = example2.create_sigproc(
+                self._cfg,
+                processing_config=self._config.get("processing_config"),
+                processing_config_path=self._config.get("processing_config_path"))
+        except Exception as exc:
+            logger.warning("example2 localization unavailable: %s", exc)
 
     def stream(self, max_samples: Optional[int] = None
                ) -> Iterator[SensorSample]:
@@ -353,7 +380,7 @@ class _MmwhatHandle(SensorHandle):
                     timestamp=time.time(),
                     sequence=next(self._seq),
                     payload_type="radar_frame",
-                    payload=_frame_payload(arr),
+                    payload=_frame_payload(arr, self._sigproc),
                     metadata={"adapter": "mmwhat-radar",
                               "hardware_id": self._desc.hardware_id},
                 )

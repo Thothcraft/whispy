@@ -74,6 +74,7 @@ class _RadarHandle(SensorHandle):
         self._seq = itertools.count()
         self._device = None
         self._processor = None
+        self._sigproc = None
 
     @property
     def info(self):
@@ -104,11 +105,41 @@ class _RadarHandle(SensorHandle):
         except Exception as exc:
             logger.debug("RadarProcessor unavailable, raw frames: %s", exc)
             self._processor = None
+        # Official DreamHAT Example 2 tracker — real x/y localisation. Needs
+        # the radar config: an inline ``radar_config`` dict, or a BGT60TR13C
+        # settings JSON via ``settings_path``/``config_path``.
+        self._sigproc = None
+        try:
+            from whispy.sensors.radar import example2
+            radar_cfg = self._config.get("radar_config")
+            if radar_cfg is None:
+                settings_path = (self._config.get("settings_path")
+                                 or self._config.get("config_path"))
+                if settings_path:
+                    radar_cfg = example2.load_radar_config_from_settings(
+                        str(settings_path))
+            if radar_cfg is not None:
+                self._sigproc = example2.create_sigproc(
+                    radar_cfg,
+                    processing_config=self._config.get("processing_config"),
+                    processing_config_path=self._config.get(
+                        "processing_config_path"))
+            else:
+                logger.info("no radar_config — example2 localisation off")
+        except Exception as exc:
+            logger.warning("example2 localization unavailable: %s", exc)
 
     def _frame_payload(self, frame) -> Dict[str, Any]:
         """One radar frame → normalized payload with SNR + range profile."""
         import numpy as np
         arr = np.asarray(frame)
+        if self._sigproc is not None:
+            try:
+                from whispy.sensors.radar import example2
+                return example2.frame_payload(arr, self._sigproc)
+            except Exception as exc:
+                logger.debug("example2 payload failed, legacy path: %s", exc)
+                self._sigproc = None
         # Per-frame features the 4 dB rule model consumes.
         magnitude = np.abs(arr.astype(np.complex128)
                          if np.iscomplexobj(arr) else arr.astype(float))
