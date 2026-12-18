@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thothcraft.dev/schemas/mqtt-envelope.schema.json",
+  "title": "MqttEnvelope",
+  "description": "Envelope wrapping every payload on thoth/<node_id>/<subject> (and cmd/ack) topics. Contract: thothcraft-iot/docs/mqtt-topics.md.",
+  "type": "object",
+  "required": ["v", "ts", "node_id", "subject", "data"],
+  "properties": {
+    "v": {"type": "integer", "const": 1},
+    "ts": {"type": "number", "description": "Unix epoch seconds (float)"},
+    "node_id": {"type": "string", "minLength": 1},
+    "subject": {
+      "type": "string",
+      "enum": [
+        "state",
+        "occupancy.v1",
+        "radar.features.v1",
+        "csi.frame.v1",
+        "radio.ble.v1",
+        "audio.level.v1",
+        "imu.window.v1",
+        "actuator.status.v1"
+      ]
+    },
+    "data": {
+      "description": "Subject payload; 'state' carries the LWT plain string, all others are objects",
+      "type": ["object", "string"]
+    }
+  },
+  "additionalProperties": true
+}

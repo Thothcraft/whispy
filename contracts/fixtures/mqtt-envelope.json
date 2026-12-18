@@ -1,0 +1,7 @@
+{
+  "v": 1,
+  "ts": 1733150000.123,
+  "node_id": "thoth-room1",
+  "subject": "occupancy.v1",
+  "data": {"present": true, "count": 2, "confidence": 0.87, "sources": ["radar", "csi"]}
+}
