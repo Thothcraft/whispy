@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thothcraft.com/schemas/thoth-turn.schema.json",
+  "title": "Thoth owner turn v1",
+  "type": "object",
+  "properties": {
+    "turn_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9._:-]{1,100}$"
+    },
+    "thread_id": {
+      "const": "main"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 12000
+    },
+    "source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96
+    },
+    "complex": {
+      "type": "boolean"
+    },
+    "context": {
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "include_context": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "text",
+    "source",
+    "turn_id"
+  ]
+}

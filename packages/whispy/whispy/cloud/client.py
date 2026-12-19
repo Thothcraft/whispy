@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
+from .thoth import Thoth
 from ..contracts import Device
 from ..devices.remote import RemoteDevice, _Http
 from ..errors import AuthError
@@ -43,6 +44,7 @@ class Client:
             or self._load_stored_token()
         self._http = _Http(f"{self.base_url}", token=credential,
                            timeout=timeout)
+        self.thoth = Thoth(self._http)
 
     # -- auth ---------------------------------------------------------------
     @staticmethod

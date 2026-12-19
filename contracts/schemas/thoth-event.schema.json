@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://thothcraft.com/schemas/thoth-event.schema.json",
+  "title": "Thoth owner event v1",
+  "type": "object",
+  "required": [
+    "type",
+    "seq",
+    "turn_id",
+    "thread_id",
+    "source",
+    "at",
+    "data"
+  ],
+  "properties": {
+    "type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "thread_id": {
+      "const": "main"
+    },
+    "source": {
+      "type": "string"
+    },
+    "turn_id": {
+      "type": "string"
+    },
+    "at": {
+      "type": "number"
+    },
+    "data": {
+      "type": "object"
+    }
+  }
+}
