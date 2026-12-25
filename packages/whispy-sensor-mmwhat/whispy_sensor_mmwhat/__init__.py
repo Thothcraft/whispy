@@ -335,6 +335,8 @@ class _MmwhatHandle(SensorHandle):
             with open(_find_one(cfg_dir, _SETTINGS_RE)) as fh:
                 setting = json.load(fh)
             self._cfg = _parse_radar_cfg(setting)
+            import hashlib
+            self._cfg["settings_hash"] = hashlib.sha256(json.dumps(setting, sort_keys=True).encode()).hexdigest()
             dev.set_fifo_parameters(
                 _frame_size(setting),
                 int(self._config.get("num_samples_irq", 4096)),
@@ -373,6 +375,19 @@ class _MmwhatHandle(SensorHandle):
                 arr = _decode_frame(raw, self._cfg)
                 if arr is None:
                     continue
+                payload = _frame_payload(arr, self._sigproc)
+                if self._sigproc is not None and "detection" in payload:
+                    import socket
+                    try:
+                        cfg = dict(self._cfg, processing=self._sigproc.processing_config)
+                        meta = dict(time=time.monotonic(), config=cfg, location=payload["location"],
+                                    detection=payload["detection"])
+                        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sink:
+                            sink.setblocking(False)
+                            sink.sendto(json.dumps(meta).encode()+b"\n"+arr.astype("<u2").tobytes(),
+                                        "/run/thoth-location/adc")
+                    except (OSError, ValueError, TypeError):
+                        pass  # Optional consumer must never block acquisition.
                 yield SensorSample(
                     device_id="",
                     sensor_id=self._desc.id,
@@ -380,7 +395,7 @@ class _MmwhatHandle(SensorHandle):
                     timestamp=time.time(),
                     sequence=next(self._seq),
                     payload_type="radar_frame",
-                    payload=_frame_payload(arr, self._sigproc),
+                    payload=payload,
                     metadata={"adapter": "mmwhat-radar",
                               "hardware_id": self._desc.hardware_id},
                 )
