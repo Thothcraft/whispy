@@ -442,7 +442,7 @@ class MmwhatRadarAdapter(SensorAdapter):
     def metadata(self) -> SensorMeta:
         return SensorMeta(
             name="mmwhat-radar",
-            version="0.1.0",
+            version="0.1.2",
             modalities=("radar",),
             description="MMW-HAT BGT60TR13C 60 GHz radar (spidev driver)",
             config_schema={
