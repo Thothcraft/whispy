@@ -3,5 +3,6 @@
 - [Whispy SDK](whispy/README.md)
 - [Thoth](thoth/README.md)
 - [Brain API](brain/README.md)
+- [API reference](api/README.md)
 - [thothHUB](hub.md)
 - [thothcraft.com](https://thothcraft.com)

@@ -1,0 +1,13 @@
+# `vadModel.ts`
+
+<small>`renderer/src/lib/capture/vadModel.ts` (ts) · [source](https://github.com/Thothcraft/thothcraft-apps/blob/main/desktop/windows/src/renderer/src/lib/capture/vadModel.ts)</small>
+
+## type `SileroDetector =`
+
+## Functions
+
+### `loadSession()`
+
+### `dispose(t: ort.Tensor | undefined)`
+
+### `zeroState()`

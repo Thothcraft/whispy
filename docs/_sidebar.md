@@ -39,6 +39,16 @@
   - [LLM context inference](brain/context-infer.md)
   - [LLM prompts & responses](brain/llm-prompts.md)
   - [Chat agent assembly](brain/chat-agent.md)
+- **API reference**
+  - [Overview](api/README.md)
+  - [whispy SDK](api/whispy/README.md)
+  - [Brain cloud](api/brain/README.md)
+  - [Room node daemon](api/iot-node/README.md)
+  - [ESP32 CSI firmware](api/esp32/README.md)
+  - [Mobile app (Flutter)](api/app-dart/README.md)
+  - [macOS desktop (Swift)](api/app-swift/README.md)
+  - [Windows/Linux desktop](api/app-desktop-ts/README.md)
+  - [Cloud backend](api/backend/README.md)
 - **Portal**
   - [thothHUB](hub.md)
   - [Authentication](portal/AUTHENTICATION.md)
