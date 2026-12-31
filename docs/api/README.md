@@ -14,14 +14,14 @@ back to the exact source file on GitHub.
 
 | Section | Repo | Language(s) | What lives there |
 |---|---|---|---|
-| [whispy SDK](api/whispy.md) | [Thothcraft/whispy](https://github.com/Thothcraft/whispy) | Python | Sensor/actuator drivers, streams, processors, ML models — the hardware abstraction SDK every node builds on |
-| [Brain cloud](api/brain.md) | [Thothcraft/thothcraft-brain](https://github.com/Thothcraft/thothcraft-brain) | Python | Edge/cloud brain: ingestion, coordination, LLM context inference, fleet API |
-| [Room node daemon](api/iot-node.md) | [Thothcraft/thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot) | Python | `thoth` sense-node daemon running on each room's Raspberry Pi |
-| [ESP32 CSI firmware](api/esp32.md) | [Thothcraft/thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot) | C | ESP32-C6 WiFi CSI firmware (rx/tx/zb roles) feeding the room nodes |
-| [Mobile app](api/app-dart.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Dart | Flutter companion app (Android/iOS) |
-| [macOS desktop](api/app-swift.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Swift | Native macOS desktop app |
-| [Windows/Linux desktop](api/app-desktop-ts.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | TypeScript | Electron desktop client |
-| [Backend](api/backend.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Python | FastAPI cloud backend: routers, services, models, persistence |
+| [whispy SDK](api/whispy/README.md) | [Thothcraft/whispy](https://github.com/Thothcraft/whispy) | Python | Sensor/actuator drivers, streams, processors, ML models — the hardware abstraction SDK every node builds on |
+| [Thothcraft brain](api/brain/README.md) | [Thothcraft/thothcraft-brain](https://github.com/Thothcraft/thothcraft-brain) | Python | **The platform backend** — runs as edge profile (home server: ingestion, lane-timeline inference, actuation) and cloud profile (api.thothcraft.com relay + registry) |
+| [Room node daemon](api/iot-node/README.md) | [Thothcraft/thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot) | Python | `thoth` sense-node daemon running on each room's Raspberry Pi |
+| [ESP32 CSI firmware](api/esp32/README.md) | [Thothcraft/thothcraft-iot](https://github.com/Thothcraft/thothcraft-iot) | C | ESP32-C6 WiFi CSI firmware (rx/tx/zb roles) feeding the room nodes |
+| [Mobile app](api/app-dart/README.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Dart | Flutter companion app (Android/iOS) |
+| [macOS desktop](api/app-swift/README.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Swift | Native macOS desktop app |
+| [Windows/Linux desktop](api/app-desktop-ts/README.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | TypeScript | Electron desktop client |
+| [Apps backend](api/backend/README.md) | [Thothcraft/thothcraft-apps](https://github.com/Thothcraft/thothcraft-apps) | Python | Upstream omi reference implementation — **not independently deployed**; superseded by the brain's app-compat surface |
 
 ## How to read these pages
 

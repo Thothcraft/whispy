@@ -1,28 +1,63 @@
-# Brain — API reference
+# Thothcraft brain (edge + cloud relay) — API reference
 
-Edge/cloud brain: ingestion, coordination, LLM inference, fleet API.
+The platform's backend: sensing ingestion, lane-timeline inference, coordination, app surface. Runs as edge profile (home server) and cloud profile (api.thothcraft.com relay).
 
 ## Architecture overview
 
-thothcraft-brain is the platform's inference and coordination service. It runs
-in two profiles from the same codebase:
+thothcraft-brain is **the** backend of the thothcraft platform — the sensing,
+inference, and app-serving service. One codebase, two deployment profiles:
 
-- **Edge profile** — a Docker deployment on a home server (the "Edge Brain").
+- **Edge profile** — Docker deployment on a home server (the "Edge Brain").
   Receives sensor observations from room nodes over authenticated websockets,
-  fuses them into a timeline of lane events (occupancy, presence, device
-  activity), and serves the local API clients connect to.
-- **Cloud profile** — the hosted deployment at api.thothcraft.com. Relays
-  between mobile/desktop clients and the owner's edge brain, syncs owner
-  devices, and hosts the fleet-facing API surface.
+  fuses them into the lane timeline (occupancy, presence, device activity),
+  performs actuation, and serves the full API to clients on the LAN.
+- **Cloud profile** — the always-on hosted deployment at
+  `api.thothcraft.com`. Serves the same API surface publicly, acts as the
+  device registry, and **relays** device-specific requests down to the owner's
+  edge brain through the uplink tunnel.
+
+### How the profiles coordinate
+
+```
+Phone / Mac / Linux apps
+        │
+        ▼
+api.thothcraft.com   (cloud profile)
+  • public endpoint + device registry
+  • serves app-compat endpoints directly
+  • relays device-bound requests downward
+        │
+        ▼ uplink tunnel (outbound-only, THOTH_CLOUD_URL)
+Edge Brain  (home server, Docker)
+  • lane timeline inference, occupancy fusion, actuation
+  • ingests room nodes over the node websocket
+  • serves the same API surface locally on the LAN
+        ▲
+        │ node websocket
+Room nodes / ESP32 / wearables
+```
+
+Clients on the LAN may skip the cloud entirely and talk to the edge brain
+directly; off-LAN clients go through the cloud relay. The phone pins the
+relay to the `api.thothcraft.com` origin and rejects anything else.
+
+### The brain is also the app backend
+
+`server/v1/app_compat.py` implements the mobile/desktop app surface —
+conversations, memories, action items, folders, people — with documents
+stored per user so data created on any device (phone, desktop, room node)
+appears in one shared history. **This supersedes the omi-style backend** in
+the apps repo (see [its reference](api/backend/README.md) for why that code
+still exists).
 
 Major subsystems, by directory:
 
-- `server/` — the FastAPI application: node ingestion (`/v1` node websocket
-  and REST), client API, device registry, calibration, audit, auth.
+- `server/` — the FastAPI application: node ingestion, client API, app-compat
+  surface, device registry, calibration, audit, auth.
 - `aiagent/` — the LLM layer: context inference over the fused timeline,
   prompt construction, provider routing.
-- `coordination/` — multi-node coordination: how observations from several
-  rooms are merged into one coherent occupancy/presence picture.
+- `coordination/` — multi-node coordination: merging observations from
+  several rooms into one coherent occupancy/presence picture.
 
 The node-facing wire protocol is versioned — see the observation contract in
 the [Thoth node docs](thoth/observation-contract-v1.md).

@@ -19,11 +19,11 @@ SITE="$(cd "$HERE/../../docs" && pwd)"
 assemble() { python3 "$HERE/assemble.py" "$1" "$GEN/$1" "$SITE" "$2" "$3"; }
 # assemble.py resolves curated/ relative to itself
 assemble whispy "whispy SDK — API reference" "Hardware abstraction SDK: sensor/actuator drivers, streams, processors, ML models."
-assemble brain "Brain — API reference" "Edge/cloud brain: ingestion, coordination, LLM inference, fleet API."
+assemble brain "Thothcraft brain (edge + cloud relay) — API reference" "The platform's backend: sensing ingestion, lane-timeline inference, coordination, app surface. Runs as edge profile (home server) and cloud profile (api.thothcraft.com relay)."
 assemble iot-node "Room node daemon — API reference" "The \`thoth\` sense-node daemon running on each room's Raspberry Pi."
 assemble esp32 "ESP32-C6 CSI firmware — API reference" "WiFi CSI sensing firmware (rx/tx/zb roles)."
 assemble app-dart "Mobile app (Flutter) — API reference" "The companion app's Dart/Flutter codebase under \`lib/\`."
 assemble app-swift "macOS desktop (Swift) — API reference" "The native macOS app under \`desktop/macos/Desktop/Sources/\`."
 assemble app-desktop-ts "Windows/Linux desktop (Electron) — API reference" "The Electron client under \`desktop/windows/src/\`."
-assemble backend "Cloud backend — API reference" "FastAPI backend: routers, services, models, persistence."
+assemble backend "Apps backend (upstream omi reference) — API reference" "**Not part of the running thothcraft deployment** — see the status note below."
 echo "done — docs/api regenerated"

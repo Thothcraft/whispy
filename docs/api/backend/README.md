@@ -1,12 +1,27 @@
-# Cloud backend — API reference
+# Apps backend (upstream omi reference) — API reference
 
-FastAPI backend: routers, services, models, persistence.
+**Not part of the running thothcraft deployment** — see the status note below.
 
-## Architecture overview
+## ⚠ Status: upstream reference implementation — not independently deployed
 
-The FastAPI cloud backend powers the apps: conversation ingestion and
-transcription, memory extraction, chat with tool use, sync, subscriptions, and
-the MCP surfaces. It is organized in four layers:
+This is the **omi-style FastAPI backend inherited** when thothcraft-apps was
+forked from the upstream omi project. In the upstream architecture it is the
+central cloud service (conversations, transcription, memory extraction, chat,
+subscriptions). **In the thothcraft deployment it is not running anywhere** —
+its role is filled by the thothcraft brain, whose `server/v1/app_compat.py`
+implements the app-facing surface (see the
+[brain reference](api/brain/README.md)). Clients point at
+`api.thothcraft.com` (the brain cloud profile) or directly at the edge brain;
+nothing in the thothcraft system deploys or routes to this codebase.
+
+It is documented here because it remains useful reference material: the apps
+repo's clients still carry omi-derived logic that speaks these API shapes, and
+the brain's app-compat layer mirrors many of its endpoint contracts. Treat it
+as a design reference, not a component of the running platform.
+
+## Architecture overview (upstream design)
+
+The FastAPI backend is organized in layers:
 
 - **`routers/`** — one file per feature domain. The heaviest are
   `transcribe.py` (the `/v4/listen` websocket audio pipeline), `chat.py`
@@ -22,9 +37,8 @@ the MCP surfaces. It is organized in four layers:
 - **`database/`** — persistence: Firestore document layers per domain,
   Redis caching/rate-limiting, vector search.
 
-Subservices (separately deployed, not in this reference): `pusher` (realtime
-distribution), `diarizer` (speaker embeddings), `llm-gateway` (managed LLM
-lanes), `parakeet`/`nllb_translation` (GPU services).
+Subservices in the upstream design (not in this reference): `pusher`,
+`diarizer`, `llm-gateway`, `parakeet`/`nllb_translation` (GPU services).
 
 **1992 modules · 3188 classes/types · 9489 public functions**
 
