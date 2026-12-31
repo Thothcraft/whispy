@@ -49,6 +49,7 @@
   - [macOS desktop (Swift)](api/app-swift/README.md)
   - [Windows/Linux desktop](api/app-desktop-ts/README.md)
   - [Cloud backend](api/backend/README.md)
+  - [Dead-code audit](api/dead-code-analysis.md)
 - **Portal**
   - [thothHUB](hub.md)
   - [Authentication](portal/AUTHENTICATION.md)
