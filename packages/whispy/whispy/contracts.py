@@ -105,6 +105,41 @@ EXECUTION_CLASSES = frozenset({
 
 
 # ---------------------------------------------------------------------------
+# MQTT sensor envelope
+# ---------------------------------------------------------------------------
+
+@dataclass
+class MqttEnvelope:
+    """Versioned payload on a Thoth node's MQTT state/telemetry topic."""
+
+    ts: float
+    node_id: str
+    subject: str
+    data: Dict[str, Any] | str
+    v: int = 1
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "MqttEnvelope":
+        if type(data["v"]) is not int or data["v"] != 1:
+            raise ValueError("Unsupported MQTT envelope version")
+        if not isinstance(data["node_id"], str) or not data["node_id"]:
+            raise ValueError("MQTT envelope requires a node_id")
+        if not isinstance(data["subject"], str) or not data["subject"]:
+            raise ValueError("MQTT envelope requires a subject")
+        if isinstance(data["ts"], bool) or not isinstance(data["ts"], (int, float)):
+            raise ValueError("MQTT envelope requires a numeric timestamp")
+        if not isinstance(data["data"], (dict, str)):
+            raise ValueError("MQTT envelope requires an object or string payload")
+        return cls(
+            ts=data["ts"], node_id=data["node_id"], subject=data["subject"],
+            data=data["data"], v=data["v"],
+        )
+
+
+# ---------------------------------------------------------------------------
 # Device / Sensor inventory
 # ---------------------------------------------------------------------------
 

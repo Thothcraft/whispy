@@ -13,7 +13,7 @@ import pytest
 from whispy import (
     ActionRequest, ActionResult, ComputeCapability, ContextEvent,
     ContextEvidence, ContextState, Device, InferenceRequest,
-    InferenceResult, InferenceTrace, MinuteManifest, Observation,
+    InferenceResult, InferenceTrace, MinuteManifest, MqttEnvelope, Observation,
     Prediction, Relationship, SourceDescriptor,
 )
 
@@ -36,6 +36,7 @@ CONTRACTS = {
     "context-event": ContextEvent,
     "relationship": Relationship,
     "minute-manifest": MinuteManifest,
+    "mqtt-envelope": MqttEnvelope,
 }
 
 
@@ -63,3 +64,19 @@ def test_fixture_round_trip(name):
     # Re-parse the emitted dict — idempotent serialization.
     obj2 = cls.from_dict(out)
     assert obj2.to_dict() == out
+
+def test_mqtt_state_payload_round_trip():
+    raw = {"v": 1, "ts": 1733150000, "node_id": "room1",
+           "subject": "state", "data": "offline"}
+    assert MqttEnvelope.from_dict(raw).to_dict() == raw
+
+
+@pytest.mark.parametrize("changes", [
+    {"v": 2}, {"v": True}, {"node_id": ""}, {"ts": False},
+    {"subject": ""}, {"data": []},
+])
+def test_invalid_mqtt_envelopes(changes):
+    raw = {"v": 1, "ts": 1733150000, "node_id": "room1",
+           "subject": "state", "data": "offline"}
+    with pytest.raises(ValueError):
+        MqttEnvelope.from_dict({**raw, **changes})
