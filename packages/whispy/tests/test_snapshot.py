@@ -16,7 +16,10 @@ class _Describer:
 
 
 def _device():
-    return LocalDevice(device_id="t", drivers={"fixture": FixtureDriver()})
+    # The default unpaced replay can overwrite the entire rolling window
+    # between reading the clock and cutting it on a busy runner.
+    return LocalDevice(device_id="t", drivers={"fixture": FixtureDriver()}).open(
+        {"fixture": {"realtime": True, "sample_rate": 20}})
 
 
 def test_snapshot_returns_descriptors_text_and_scene():
