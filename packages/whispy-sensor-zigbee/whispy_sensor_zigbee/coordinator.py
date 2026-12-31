@@ -85,4 +85,3 @@ class Coordinator:
                     self.serial.close()
                 self.serial = None
                 raise CoordinatorError("Coordinator serial connection failed") from exc
-

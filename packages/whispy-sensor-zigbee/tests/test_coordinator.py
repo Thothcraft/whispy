@@ -45,4 +45,3 @@ def test_inventory_and_power():
 def test_invalid(args):
     with pytest.raises(ValueError):
         Coordinator('').request(*args)
-
